@@ -26,7 +26,7 @@ Open a terminal in the repository root. Serve the **Vale** directory through a l
 With Python installed
 
 ~~~powershell
-cd Vale
+cd FLOWREV
 py -m http.server 8000
 ~~~
 
@@ -70,7 +70,7 @@ On touch devices, use the on-screen controls. Open **Graphics → Touch control 
 
 ## Project structure
 
-The game lives in `Vale/`.
+The game lives in `FLOWREV/`.
 
 ~~~text
 Vale/
