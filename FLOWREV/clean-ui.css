@@ -1,0 +1,60 @@
+/* Clear driving instruments and restrained controls */
+html,body{background:#101820}
+#hud{background:none;text-shadow:0 1px 3px #000c,0 2px 9px #0008}
+#hud header .location,#hud nav button,#cluster,#help,#toast,#boarding,#engineToggle,
+#touch button.touchDriveButton,#fpsReadout{
+ background:transparent;box-shadow:none;backdrop-filter:none;filter:none;
+ color:#f4f7fa;border:0;border-radius:0
+}
+#hud header .location{padding:0;gap:9px}
+#hud nav button{border:1px solid #ffffff52;border-radius:8px}
+#hud nav button:hover,#hud nav button:focus-visible,#touch button.touchDriveButton:active{
+ background:#ffffff20;border-color:#ffffffa0
+}
+#cluster{padding:0;border:0}
+#cluster #gear{left:3%;color:#f4f7fa;border-color:#ffffff85}
+#cluster .bottle,#cluster .sub{color:#e0e8ef}
+#cluster .tach div{background:linear-gradient(90deg,#f4f7fa 0 80%,#e3a66a 80%)}
+#cluster .tank div{background:#c9d9e5}
+#navMap{background:transparent;filter:none}
+#navMap:hover{background:#ffffff12}
+#help,#toast,#boarding,#engineToggle{border:1px solid #ffffff42;border-radius:8px}
+.place-icon,.preset-icon,.weather-icon{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.place-icon,#sky .weather-icon{width:24px;height:24px;padding:2px;color:inherit;background:none;border:0}
+#touch button.touchDriveButton{border:1px solid #ffffff75;border-radius:12px;text-shadow:0 1px 4px #000}
+#touch button[data-control=gas],#touch button[data-control=boost],#touch button[data-control=brake]{color:#fff;border-color:#ffffff90}
+#menu .race-menu:before{background:var(--accent)}
+#menu .race-map,#menu .race-menu,#menu .race-sidebar,#menu .race-menu-header,#menu .race-menu-footer,
+#welcome .welcome-nav button,#weatherPanel,#graphicsPanel,.race-briefing,.scoreboard>div,.ios-sheet>div{
+ background:var(--panel);border-color:var(--line);box-shadow:none
+}
+#menu .race-map #atlas{background-color:#26343f;border-color:var(--line);border-radius:4px}
+#menu .race-sidebar button,.maptools button,#weatherPanel button,#graphicsPanel button,
+#welcome .welcome-nav button:not(#startGame){
+ background:transparent;border:1px solid var(--line);box-shadow:none;color:#eef3f7;border-radius:6px
+}
+#menu .race-sidebar button:hover,.maptools button:hover,#weatherPanel button:hover,#graphicsPanel button:hover{
+ background:#ffffff12;border-color:var(--accent)
+}
+#menu .race-menu-footer #resume,#welcome .welcome-nav #startGame{
+ background:#c9d9e5;color:#101820;border:1px solid #c9d9e5;box-shadow:none;border-radius:6px
+}
+#menu .race-divider{background:var(--line)}
+#menu .map-badge{background:transparent;color:var(--accent);border-color:var(--line)}
+#welcome .welcome-shade{background:linear-gradient(0deg,#101820dd,transparent 58%),linear-gradient(180deg,#10182088,transparent 30%)}
+#welcome .welcome-intro p,.preset-icon{color:var(--accent)}
+#weatherOptions .weather-option{position:relative;padding-left:48px}
+.preset-icon{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:25px;height:25px}
+#graphicsPanel [aria-pressed=true],#weatherPanel [aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
+/* Keep controls clear across menus and popups as well. */
+#menu .race-menu-footer #resume,#welcome .welcome-nav #startGame,
+.scoreboard button,.ios-sheet button,.event-start,.maptools button,
+#weatherPanel button,#graphicsPanel button,#menu .race-sidebar button{
+ background:transparent;color:#eef3f7;border:1px solid #c3d1dc55;box-shadow:none
+}
+#menu .race-menu-footer #resume:hover,#welcome .welcome-nav #startGame:hover,
+.scoreboard button:hover,.ios-sheet button:hover{background:#ffffff18}
+#weatherPanel,#graphicsPanel,.race-briefing{
+ background:rgba(16,24,32,.72);backdrop-filter:blur(8px)
+}
+.nitro-fx{background:radial-gradient(ellipse,transparent 45%,#a9c7df20 72%,#a9c7df55)}

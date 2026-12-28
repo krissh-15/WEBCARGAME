@@ -1,0 +1,9 @@
+Porsche 911 Turbo S Coupé 2026
+Base exterior "Porsche 911 Turbo S 2020" by fewdd / SeKali, Sketchfab via Objaverse.
+https://sketchfab.com/3d-models/porsche-911-turbo-s-2020-68d8ef218d7e42adbd4425dc43629705
+Creative Commons Attribution 4.0
+https://creativecommons.org/licenses/by/4.0/
+
+Adapted from the local Morax Hub Blender project and Highvale game.
+The adaptation includes a revised body, separate moving wheels, cabin, rear wing,
+olive green paint, lights, licence plate, reflections and brake effects.

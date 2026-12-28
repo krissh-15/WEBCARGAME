@@ -1,0 +1,62 @@
+/* Instrument panels and the world atlas */
+:root{--panel:#17212a;--panel-deep:#101820;--line:#c3d1dc38;--accent:#a9c7df;--muted:#b1bec9;--volt:var(--accent);--ink:#101820;--warm:#c9d9e5;--mint:#a9c7df;--red:#e3a66a;--cyan:#a9c7df;--race-gold:#c9d9e5;--sun:#c9d9e5;--ice:#a9c7df}
+#menu{background:#071018d9;backdrop-filter:none;padding:clamp(8px,2vw,26px)}
+#menu .race-menu{width:min(1320px,100%);height:min(900px,96dvh);max-height:96dvh;background:var(--panel-deep);border:1px solid var(--line);box-shadow:0 20px 70px #0008}
+#menu .race-menu:before{height:4px;background:linear-gradient(90deg,var(--accent) 0 42%,#75a9dc 42% 73%,#e6b17a 73%)}
+#menu .race-menu-header,#menu .race-menu-footer{background:#101d27;padding:12px clamp(14px,2.4vw,32px)}
+#menu .race-menu-body{display:grid;grid-template-columns:minmax(0,1fr) clamp(230px,24%,310px);grid-template-rows:minmax(0,1fr)}
+#menu .race-map{order:0;overflow:auto;display:flex;flex-direction:column;justify-content:center;gap:8px;background:radial-gradient(ellipse at 40% 25%,#233b48,#101e29 75%);padding:clamp(12px,2vw,28px);border-right:1px solid var(--line)}
+#menu .map-heading{flex:none;justify-content:space-between;align-items:center}
+#menu .race-map #atlas{display:block;flex:none;width:100%;height:auto;max-height:none;aspect-ratio:1200/660;margin:0;background-color:#263b43;background-image:linear-gradient(#b2d8dc13 1px,transparent 1px),linear-gradient(90deg,#b2d8dc13 1px,transparent 1px);background-size:24px 24px;border:1px solid #a5c5d54d;cursor:crosshair}
+#menu .race-sidebar{order:1;overflow:auto;min-height:0;padding:clamp(14px,2vw,26px);background:#101d27}
+#menu .race-menu h2{font:italic 800 clamp(26px,3vw,44px)/1 Race,Arial,sans-serif;letter-spacing:.01em;color:#f1f7f8}
+#menu .race-label,#menu .race-sidebar>small,#menu .map-heading small,#menu .session-status{color:var(--accent)}
+#menu .map-badge{color:var(--accent);border:1px solid #68e6d15c;background:#68e6d112}
+#menu .race-divider{background:var(--accent);margin:12px 0}
+#menu .race-sidebar button{font:600 14px/1.25 "Segoe UI",Arial,sans-serif;letter-spacing:0;text-transform:none;border:1px solid var(--line);border-left:3px solid #4a7786;background:#192c38;color:#e9f3f6;padding:10px;text-align:left}
+#menu .race-sidebar button:after{display:none}
+#menu .race-sidebar button:hover,#menu .race-sidebar button:focus-visible{background:#23434b;color:#fff;border-color:var(--accent)}
+#menu .race-sidebar #spots{grid-template-columns:1fr;gap:5px}
+#menu .race-options{gap:5px}
+#menu .race-menu-footer #resume{background:var(--accent);color:#092027;min-width:160px}
+.map-hint{font-size:12px;color:var(--muted);margin:0}
+.maptools{justify-content:flex-end;margin:0;gap:5px}
+.maptools button{background:#1b303b;color:#e9f3f6;border:1px solid var(--line);border-bottom:2px solid #68e6d177;min-width:42px;padding:6px 10px}
+.maptools button:hover{border-color:var(--accent)}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#hud header .location{background:#101d27b8;border-left:3px solid var(--accent);padding:7px 12px}
+#hud nav button{border:1px solid var(--line);background:#101d27c9;backdrop-filter:none}
+#cluster .tach div,#cluster .tank div{box-shadow:none}
+#welcome .welcome-head .location{border-left:3px solid var(--accent);padding-left:12px}
+#welcome .welcome-intro h1{letter-spacing:-.045em;text-shadow:0 3px 24px #06101bb3}
+#welcome .welcome-intro p{letter-spacing:.12em;text-transform:uppercase;font-size:clamp(16px,2vw,26px)}
+#welcome .welcome-nav button{background:#101d27ed;border-top:2px solid #688b9d;box-shadow:0 8px 20px #0003}
+#welcome .welcome-nav #startGame{background:var(--accent);border-top-color:#e5fff8}
+#welcome .welcome-nav button span{color:inherit;opacity:.8}
+#weatherPanel,#graphicsPanel,.race-briefing,.scoreboard>div,.ios-sheet>div{background:var(--panel);border-top:3px solid var(--accent);box-shadow:0 12px 36px #0006}
+#weatherPanel button,#graphicsPanel button{border-color:var(--line)}
+#weatherPanel button:hover,#graphicsPanel button:hover{background:#23434b}
+#graphicsPanel [aria-pressed=true],#weatherPanel [aria-pressed=true]{color:var(--accent);border-color:var(--accent)}
+#cluster{background:linear-gradient(120deg,transparent,#101d2780);padding:8px 12px;border-right:3px solid var(--accent)}
+#cluster #gear{left:8%;border-color:#68e6d19c;color:var(--accent)}
+#cluster .sub{color:#e3edf2}
+#navMap canvas{border-radius:50%}
+#help,#toast,#boarding,#engineToggle,.event-start{border:1px solid var(--line);border-radius:3px;background:#101d27db;backdrop-filter:none}
+#loading .splash{border-left-color:var(--accent)}
+@media(max-width:800px),(max-height:500px){
+ #menu .race-menu-body{display:flex;flex-direction:column;overflow:auto}
+ #menu .race-map,#menu .race-sidebar{flex:none;overflow:visible}
+ #menu .race-sidebar #spots{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #menu .race-map #atlas{width:100%;max-height:none}
+ #menu .race-menu-header,#menu .race-menu-footer{padding:8px 12px}
+ #menu .race-menu-footer #resume{width:auto}
+}
+@media(max-height:500px) and (orientation:landscape){
+ #menu .race-menu-body{display:grid;grid-template-columns:minmax(0,1fr) 210px}
+ #menu .race-map,#menu .race-sidebar{overflow:auto;min-height:0}
+ #menu .race-map #atlas{width:min(100%,calc(68dvh * 1.818));align-self:center}
+ #menu .race-sidebar #spots{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
+
+

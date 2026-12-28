@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>FLOWREV by FC</title>
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="FLOWREV"><meta name="theme-color" content="#101820">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link rel="icon" type="image/svg+xml" href="./flowrev-icon.svg"><link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./race-ui.css"><link rel="stylesheet" href="./theme.css"><link rel="stylesheet" href="./world-ui.css"><link rel="stylesheet" href="./clean-ui.css">
+<script type="importmap">{"imports":{"three":"./vendor/build/three.module.js","three/addons/":"./vendor/examples/jsm/"}}</script>
+</head>
+<body>
+<canvas id="world"></canvas>
+<svg style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg"><defs>
+ <symbol id="mark" viewBox="0 0 51 36"><path fill="#fff5e6" d="M3 29 21 5h27l-4 6H25l-4 6h19l-4 6H17l-5 6z"/><path fill="#a9c7df" d="m21 32 5-7h15l-5 7z"/><path stroke="#c9d9e5" stroke-width="2" d="M10 35h32"/></symbol>
+ <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="2.7"/></symbol>
+ <symbol id="haze" viewBox="0 0 24 24"><path d="M5 13a7 7 0 0 1 14 0M2 16h20M5 19h14M9 22h6M12 2v2M4 5l2 2M20 5l-2 2"/></symbol>
+ <symbol id="night" viewBox="0 0 24 24"><path d="M19 16A9 9 0 0 1 8 4a9 9 0 1 0 11 12zM17 3v6M14 6h6M21 10v4M19 12h4"/></symbol>
+ <symbol id="camera" viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/></symbol>
+ <symbol id="mist" viewBox="0 0 24 24"><path d="M3 15h18M6 19h11M7 11H6a3 3 0 1 1 1.8-5.3 5.1 5.1 0 0 1 9.6 1H18a2.3 2.3 0 0 1 0 4.6h-7"/></symbol>
+ <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" d="M8 4v16M16 4v16"/></symbol>
+</defs></svg>
+<section id="hud">
+ <header><div class="location"><svg class="logo"><use href="#mark"/></svg><b>FLOWREV</b><i></i><svg class="place-icon" aria-hidden="true"><use href="#pin"/></svg><span id="place">Sarayu</span></div>
+ <nav><button id="sky" title="Weather" aria-controls="weatherPanel" aria-expanded="false"><svg class="weather-icon"><use id="weatherGlyph" href="#haze"/></svg><span id="air">Haze</span></button><button id="view" title="Camera" aria-label="Camera"><svg><use href="#camera"/></svg></button><button data-fullscreen title="Fullscreen" aria-label="Toggle fullscreen">⛶</button><button id="pauseButton" title="Menu" aria-label="Pause menu"><svg><use href="#pause"/></svg></button></nav></header>
+ <button id="navMap" title="Valley map · M"><canvas id="mini" width="480" height="480"></canvas></button>
+ <div id="cluster"><div class="digits"><span id="gear">1</span><b id="speed">0</b><span class="units">KM/H</span></div>
+ <div class="tach"><div id="rpm"></div></div><div class="sub"><span id="distance">0.0 KM</span><span class="bottle">NITRO <strong id="nitroPercent">100%</strong></span><div class="tank" role="meter" aria-label="Nitro charge" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><div id="charge"></div></div></div></div>
+ <output id="fpsReadout" hidden>FPS</output>
+ <button id="boarding" class="boarding" hidden>WASD · Walk up to a car</button>
+ <div id="help"><kbd>W A S D</kbd> Drive <kbd>C</kbd> Camera <kbd>M</kbd> Map and controls</div>
+ <button id="engineToggle" type="button" hidden>E · Start engine</button>
+ <div id="touch"></div>
+</section>
+<aside id="weatherPanel" aria-label="Weather presets" hidden>
+ <div class="weather-head"><div><small>FLOWREV / GRAPHICS</small><h2>Weather</h2></div><button id="weatherClose" aria-label="Close">×</button></div>
+ <p>Weather affects lighting and road conditions.</p>
+ <div id="weatherOptions"></div>
+ <button id="weatherForest" class="weather-route">Go to Offroad</button>
+</aside>
+<aside id="graphicsPanel" hidden aria-label="Graphics settings">
+ <div class="weather-head"><div><small>FLOWREV / SETTINGS</small><h2>Graphics</h2></div><button id="graphicsClose" aria-label="Close">×</button></div>
+ <div class="graphics-presets"><button data-gfx="auto">Auto</button><button data-gfx="ultra">Ultra</button><button data-gfx="medium">Medium</button><button data-gfx="performance">Performance</button></div>
+ <p id="graphicsSummary"></p>
+ <label>Render scale <output id="scaleLabel"></output><input id="resolutionSetting" type="range" min="45" max="130" step="5" value="100"></label>
+ <label>Forest draw distance <select id="forestSetting"><option value="1">Far</option><option value="0.72">Medium</option><option value="0.47">Near</option><option value="0.3">Mobile</option></select></label>
+ <label>Shadows <input id="shadowSetting" type="checkbox"></label>
+ <label>Road reflections <select id="reflectSetting"><option value="2">Full</option><option value="1">Reduced</option><option value="0">Off</option></select></label>
+ <label>Anti-aliasing <select id="aaSetting"><option value="2">MSAA + edge smoothing</option><option value="1">Edge smoothing</option><option value="0">Off</option></select></label>
+ <label>Headlight glow <select id="glowSetting"><option value="2">Strong</option><option value="1">Soft</option><option value="0">Off</option></select></label>
+ <label>Volumetric haze <select id="airSetting"><option value="2">Detailed</option><option value="1">Soft</option><option value="0">Lightweight</option></select></label>
+ <label>Motion blur <input id="blurSetting" type="checkbox"></label>
+ <label>Camera shake <input id="shakeSetting" type="range" min="0" max="150" step="1" value="112"><output id="shakeLabel">112%</output></label>
+ <label>Wind <select id="windSetting"><option value="1">On</option><option value=".55">Low</option><option value="0">Off</option></select></label>
+  <label>Show grass <input id="grassSetting" type="checkbox" checked></label>
+  <label>FPS counter <input id="fpsSetting" type="checkbox"></label>
+ <button id="touchEdit" class="weather-route">Touch control layout</button>
+</aside>
+<div id="touchLayout" hidden><output></output><span>Drag controls to move them. Tap one to resize it.</span><div><button data-touch-edit="mode">Walking / Driving</button><button data-touch-edit="smaller">−</button><button data-touch-edit="larger">+</button><button data-touch-edit="reset">Reset</button><button data-touch-edit="done">Done</button></div></div>
+<div id="toast" hidden></div>
+<section id="menu" hidden aria-label="Race session menu">
+ <div class="race-menu">
+  <div class="race-menu-header"><div class="location"><svg class="logo"><use href="#mark"/></svg><b>FLOWREV</b></div><div class="session-status"><i></i> DRIVE PAUSED</div></div>
+  <div class="race-menu-body">
+   <div class="race-map"><div class="map-heading"><div><small>WORLD / NAVIGATION</small><h2>World map</h2></div><span class="map-badge">WORLD ATLAS</span></div>
+    <canvas id="atlas" width="1200" height="660" aria-label="Interactive road map"></canvas>
+    <div class="legend"><span>Paved road</span><span>Dirt road</span><span>You are here</span></div>
+    <p class="map-hint">Drag to explore · Scroll or pinch to zoom · Select a destination</p>
+   </div>
+   <div class="race-sidebar"><small>DRIVE CENTER</small><h2>Free Drive</h2>
+    <div class="race-divider"></div><p class="race-label">Race waypoints</p><div id="spots"></div>
+    <p class="race-label">Session settings</p><div class="race-options"><button id="cycleSky"></button><button id="sound"></button><button id="quality"></button></div>
+   </div>
+  </div>
+  <div class="race-menu-footer"><button id="backWelcome">Main menu</button><button id="resume">Resume drive <small>ESC</small></button></div>
+ </div>
+</section>
+<section id="welcome" hidden aria-label="Start menu">
+ <picture class="menu-banner" aria-hidden="true"><source media="(orientation:portrait)" srcset="./assets/menu/banner-tall.webp"><img src="./assets/menu/banner-wide.webp" alt=""></picture>
+ <div class="welcome-shade" aria-hidden="true"></div>
+ <div class="welcome-shell">
+  <header class="welcome-head"><div class="location"><svg class="logo"><use href="#mark"/></svg><b>FLOWREV</b></div><button data-fullscreen aria-label="Toggle fullscreen" title="Fullscreen">⛶</button></header>
+  <div class="welcome-intro"><h1>FLOWREV</h1><p>by FC</p></div>
+  <nav class="welcome-nav" aria-label="Main menu"><button id="startGame"><strong>Free Roam</strong><span>Drive the open world</span></button><button disabled><strong>Multiplayer</strong><span>Coming soon</span></button><button id="welcomeSettings"><strong>Settings</strong><span>Graphics and performance</span></button><button id="welcomeControls"><strong>Controls</strong><span>Driving and walking guide</span></button></nav>
+  <section id="welcomeGuide" hidden><h2>Controls</h2><p>W A S D · Move / drive &nbsp; F · Enter or exit car</p><p>E · Engine &nbsp; Space · Handbrake &nbsp; Shift · Nitro</p><p>C · Camera &nbsp; M · Map &nbsp; G · Start event &nbsp; R · Reset car</p><button id="guideClose">Back</button></section>
+ </div>
+</section>
+<section id="loading" aria-label="Loading Flowrev">
+ <div class="splash">
+  <div class="splash-top"><span class="race-tag"><i></i> FREE DRIVE</span><span>FLOWREV MOTORSPORT</span></div>
+  <div class="race-art" aria-hidden="true">
+   <svg viewBox="0 0 640 240" preserveAspectRatio="xMidYMid slice">
+    <defs><linearGradient id="trackFade"><stop stop-color="#d9b77b" stop-opacity=".15"/><stop offset=".55" stop-color="#e8c588"/><stop offset="1" stop-color="#a9c9f1"/></linearGradient></defs>
+    <g fill="none" stroke="url(#trackFade)">
+     <path d="M-80 212 C115 213 164 205 253 152 S374 33 511 37 S666 15 730 -27" stroke-width="2"/>
+     <path d="M-80 229 C115 230 171 218 262 166 S382 48 512 52 S670 28 730 -12" stroke-width="8" opacity=".32"/>
+     <path d="M-80 245 C115 246 179 234 272 180 S389 65 514 68 S674 42 730 4" stroke-width="2"/>
+     <path d="M-80 220 C115 221 167 211 257 159 S378 40 512 44 S668 21 730 -20" stroke-width="1.5" stroke-dasharray="13 12"/>
+    </g>
+   </svg>
+  </div>
+  <div class="location"><svg class="logo"><use href="#mark"/></svg><b>FLOWREV</b></div>
+  <div class="load-bottom"><span>ENGINE SYSTEMS</span><span id="loadPercent">08%</span></div>
+  <div class="line"><div id="bar"></div></div><span id="stage">Preparing your Flowrev experience</span>
+  <button id="retryGame" hidden>Reload game</button>
+ </div>
+</section>
+<script type="module">
+const fail=e=>{document.getElementById('loading').hidden=false;document.getElementById('stage').textContent='Graphics could not continue. Reload the game to try again.';document.getElementById('retryGame').hidden=false;window.chrome?.webview?.postMessage('fatal:'+String(e?.message||e));console.error(e)}
+window.flowrevReportError=fail
+document.getElementById('retryGame').onclick=()=>location.reload()
+window.addEventListener('unhandledrejection',e=>fail(e.reason))
+import('./app.js').catch(fail)
+</script></body></html>
+
+
+
+
+
+
+
+

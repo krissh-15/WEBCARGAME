@@ -1,0 +1,233 @@
+/* Race session interface */
+:root{--race-gold:#e1bd80;--race-ink:#101723;--race-muted:#a7b5c8}
+#loading{overflow:hidden;background:radial-gradient(ellipse at 76% 25%,#263c59 0%,#121e30 38%,#090e18 80%);z-index:60}
+#loading:before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(115deg,transparent 0 79px,#ffffff06 80px 81px,transparent 82px 110px);mask-image:linear-gradient(135deg,transparent,#000)}
+#loading .splash{position:relative;width:min(640px,88vw);text-align:left;padding:clamp(20px,4vw,42px);border:1px solid #a8bdd32c;background:linear-gradient(145deg,#18263adc,#0b111de8);box-shadow:0 30px 100px #0007;overflow:hidden}
+.splash-top,.load-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;font:600 10px "Segoe UI",sans-serif;letter-spacing:.17em;color:var(--race-muted)}
+.race-tag{color:var(--race-gold);display:flex;align-items:center;gap:8px}
+.race-tag i{width:17px;height:8px;background:var(--race-gold);transform:skew(-28deg)}
+.race-art{height:clamp(95px,20vw,180px);margin:12px calc(clamp(20px,4vw,42px) * -1) 0;overflow:hidden}
+.race-art svg{width:100%;height:100%;display:block}
+#loading .splash .location{flex-direction:row;justify-content:flex-start;gap:14px;margin:12px 0 32px}
+#loading .splash .logo{width:49px;height:37px;color:#f3f5f8}
+#loading .splash b{font:italic 800 clamp(32px,7vw,54px)/1 Race,Arial,sans-serif;letter-spacing:.02em}
+.load-bottom{margin-bottom:9px}.load-bottom span:last-child{color:var(--race-gold);font-family:Digits,Arial,sans-serif;font-size:15px}
+#loading .line{height:4px;background:#ffffff19;border-radius:0;margin:0 0 12px}
+#bar{background:linear-gradient(90deg,#bd9256,#f0d39d);box-shadow:0 0 15px #e1bd8060}
+#stage{font-size:12px;color:#b6c4d7}
+#menu{z-index:30;background:#050a13a6;backdrop-filter:blur(15px);padding:clamp(12px,3vh,32px);overscroll-behavior:contain}
+#menu .panel{width:min(1120px,96vw);max-height:92dvh;overflow:auto;grid-template-columns:1.2fr 1fr;border:1px solid #b8c8df36;border-radius:18px;background:#101a2af5;box-shadow:0 30px 100px #0008}
+#menu .maparea{background:radial-gradient(ellipse at 45% 38%,#2c405c,#121e30 72%);border-right:1px solid #a9bcd52b;min-width:0;justify-content:center;gap:14px}
+#menu .maparea .location{padding-bottom:10px;border-bottom:1px solid #bacbe02b}
+#menu #atlas{max-height:62dvh;object-fit:contain}
+#menu .settings{display:flex;flex-direction:column;justify-content:center;min-width:0;gap:8px;padding:clamp(18px,2.7vw,38px)}
+.menu-eyebrow,.section-label,.controls-title{font-size:10px!important;font-weight:650;letter-spacing:.16em;text-transform:uppercase;color:var(--race-gold);margin:0!important}
+.menu-eyebrow span{color:#a7b5c8}
+#menu h2{font:italic 800 clamp(30px,3.4vw,47px)/1.08 Race,Arial,sans-serif;letter-spacing:.015em}
+.menu-rule{height:3px;width:48px;background:var(--race-gold);margin:2px 0 9px;transform:skew(-25deg)}
+#menu .section-label{margin-top:7px!important;color:#a9b9ce}
+#spots{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#menu .settings button{border:1px solid #afc3dd29;border-radius:8px;background:#ffffff0b;transition:background .18s,border-color .18s}
+#menu .settings button:hover{background:#ffffff18;border-color:#e1bd8080}
+#menu .option{gap:7px}
+#menu .keys{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 9px;margin:2px 0 8px;line-height:1.65}
+#menu .keys kbd{border-color:#a9bdd64d;background:#ffffff0a}
+#menu .controls-title{color:#a9b9ce;margin-top:9px!important}
+#menu #resume{background:var(--race-gold);border-color:transparent;color:#171c26;padding:13px 16px;font-weight:700}
+#menu #resume:hover{background:#efd19a}
+#cluster .sub{gap:8px;flex-wrap:wrap;justify-content:flex-end}
+#cluster .bottle{display:flex;align-items:baseline;gap:7px;color:#b9d7ff;font:600 .72em "Segoe UI",sans-serif;letter-spacing:.13em}
+#nitroPercent{font:normal 1.3em Digits,Arial,sans-serif;letter-spacing:0;color:#f1f6ff}
+#cluster .tank{width:100%;height:6px;background:#c0d7fa35;border-radius:1px}
+#cluster .tank div{background:linear-gradient(90deg,#5498f6,#b6ddff);box-shadow:0 0 9px #79b5ff99;transition:transform .09s linear}
+@media(max-width:630px){
+ #menu{display:block}
+ #menu .panel{display:block;max-height:none;margin:auto;border-radius:13px}
+ #menu .maparea{border-right:0;border-bottom:1px solid #a9bcd52b}
+ #menu #atlas{width:65%;max-height:31dvh;margin:auto}
+ #menu .settings{padding:17px}
+ #loading .splash .location{margin-bottom:22px}
+ .splash-top{font-size:8px;letter-spacing:.1em}
+}
+@media(prefers-reduced-motion:reduce){#cluster .tank div,#bar{transition:none}}
+/* Session timing screen */
+#menu{display:grid;place-items:center;background:linear-gradient(115deg,#080d16e8,#111c2bbd);backdrop-filter:blur(8px);padding:clamp(12px,3vw,42px);overflow:auto}
+.race-menu{width:min(1180px,96vw);max-height:94dvh;overflow:auto;background:#101722;border:1px solid #72839a65;box-shadow:0 22px 80px #0009;position:relative}
+.race-menu:before{content:"";display:block;height:5px;background:repeating-linear-gradient(125deg,#e1bd80 0 18px,#e1bd80 18px 23px,#172130 24px 32px)}
+.race-menu-header,.race-menu-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px clamp(16px,3vw,34px)}
+.race-menu-header{border-bottom:1px solid #91a5c12c;background:#182333}
+.session-status,.map-badge,.race-menu small,.race-label,.race-menu-footer>span{font:650 10px "Segoe UI",sans-serif;letter-spacing:.17em;color:#b2c1d5}
+.session-status{display:flex;align-items:center;gap:9px}
+.session-status i{width:8px;height:8px;background:#e1bd80;box-shadow:0 0 9px #e1bd8066;transform:rotate(45deg)}
+.race-menu-body{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(250px,.72fr)}
+.race-map{min-width:0;padding:clamp(16px,2.5vw,32px);background:radial-gradient(ellipse at 45% 35%,#293b53,#151f2e 75%);border-right:1px solid #91a5c12c}
+.map-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.race-menu h2{font:italic 800 clamp(26px,3.3vw,44px)/1.1 Race,Arial,sans-serif;letter-spacing:.01em;margin:5px 0 0}
+.map-badge{border:1px solid #e1bd805c;color:#e1bd80;padding:5px 8px;white-space:nowrap}
+.race-map #atlas{display:block;width:100%;height:auto;max-height:57dvh;object-fit:contain;margin:12px auto}
+.race-map .legend{color:#c3d0df;flex-wrap:wrap}
+.race-sidebar{padding:clamp(18px,3vw,38px);background:linear-gradient(160deg,#1c293c,#101722 65%)}
+.race-sidebar>small,.race-label{color:#e1bd80}
+.race-divider{width:45px;height:3px;background:#e1bd80;transform:skew(-25deg);margin:15px 0 22px}
+.race-label{margin:17px 0 9px;font-size:10px}
+.race-sidebar #spots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.race-sidebar button{background:#ffffff0b;border:1px solid #91a5c138;padding:10px;text-align:left;border-radius:3px;font-size:13px}
+.race-sidebar button:hover{background:#e1bd8020;border-color:#e1bd8090}
+.race-options{display:grid;gap:6px}
+.race-menu-footer{border-top:1px solid #91a5c12c;background:#141e2b}
+.race-menu-footer #resume{width:auto;min-width:170px;gap:24px;border-radius:3px;background:#e1bd80;color:#161c25;padding:12px 17px}
+@media(max-width:700px){
+ #menu{display:block}
+ .race-menu{width:100%;max-height:none;margin:auto}
+ .race-menu-body{grid-template-columns:1fr}
+ .race-map{border-right:0;border-bottom:1px solid #91a5c12c}
+ .race-map #atlas{max-height:30dvh}
+ .race-sidebar{padding:16px}
+ .race-menu-footer>span{display:none}
+ .race-menu-footer #resume{width:100%}
+}
+
+.race-map #atlas{width:auto;max-width:100%;height:auto}
+
+
+/* Racing controls */
+#menu .race-menu{border-radius:12px;overflow:hidden}
+#menu .race-sidebar button{position:relative;overflow:hidden;border-left:3px solid #d8b475;background:linear-gradient(115deg,#27374d,#192536);color:#f4f1e8;font-weight:600;padding:12px 14px}
+#menu .race-sidebar button:after{content:"";position:absolute;right:0;top:0;bottom:0;width:15px;background:repeating-linear-gradient(125deg,transparent 0 5px,#d8b47535 5px 8px);pointer-events:none}
+#menu .race-sidebar button:hover{background:linear-gradient(115deg,#3b506d,#26364b);border-color:#f0cf92}
+#menu .race-menu-footer #resume{background:linear-gradient(110deg,#e7c68c,#c69b57);color:#171c25;clip-path:polygon(0 0,100% 0,calc(100% - 9px) 100%,0 100%);font-weight:700}
+#menu .race-menu-footer #resume:hover{background:#f0d39d}
+#menu .race-map #atlas{width:auto;max-width:100%;height:auto}
+
+.event-hud{position:fixed;top:12vh;left:50%;transform:translateX(-50%);width:min(360px,86vw);padding:15px 20px 12px;background:linear-gradient(115deg,#111a2bef,#26364be8);border-top:3px solid #e1bd80;border-left:1px solid #9faec44d;box-shadow:0 8px 24px #0005;color:#f5f4ee;pointer-events:none;z-index:18}
+.event-kicker{font:700 10px "Segoe UI",sans-serif;letter-spacing:.14em;color:#e1bd80;padding-right:15px}
+.event-main{font:italic 800 clamp(26px,4vw,42px)/1.25 Race,Arial,sans-serif;letter-spacing:.03em}
+.event-detail{font:500 12px "Segoe UI",sans-serif;color:#c5d3e5}
+.event-progress{height:4px;margin-top:10px;background:#ffffff25;overflow:hidden}
+.event-progress i{display:block;height:100%;background:linear-gradient(90deg,#bc9150,#f1d597);transform-origin:left;transition:transform .12s linear}
+.event-close{position:absolute;right:8px;top:5px;padding:3px 8px;color:#c5d3e5;pointer-events:auto;font-size:20px}
+@media(max-width:600px){.event-hud{top:10vh;padding:9px 14px;width:min(290px,78vw)}}
+
+/* Compact in-world challenge readout */
+.event-hud{top:12vh;left:3.2vw;transform:none;width:auto;min-width:126px;max-width:210px;padding:7px 12px 8px;background:linear-gradient(100deg,#101a2b9c,#101a2b35);border:0;border-left:2px solid #e1bd80;box-shadow:none}
+.event-kicker{font-size:9px;letter-spacing:.18em}
+.event-main{font-size:clamp(20px,2.3vw,32px);line-height:1.15;text-shadow:0 2px 7px #0008}
+.event-detail{font-size:11px}
+.event-progress{height:2px;margin-top:5px}
+.event-start{position:fixed;z-index:19;bottom:13vh;left:50%;transform:translateX(-50%);padding:10px 18px;border:1px solid #e1bd8077;background:#142033d9;color:#f3d59b;border-radius:5px;font-weight:650;pointer-events:auto}
+@media(pointer:coarse){.event-start{bottom:31vh}.event-hud{top:12vh;left:3vw}}
+
+.race-announcement{position:fixed;z-index:50;top:42%;left:0;width:100%;transform:translateY(-50%);pointer-events:none;text-align:center;color:#fff;background:linear-gradient(90deg,transparent,#111b2bc9 24%,#17253de8 50%,#111b2bc9 76%,transparent);padding:20px 8px;border-top:1px solid #e1bd8060;border-bottom:1px solid #e1bd8060;text-shadow:0 3px 15px #0008}
+.race-announcement small,.race-announcement span{display:block;font:700 clamp(11px,1.2vw,16px) "Segoe UI",sans-serif;letter-spacing:.22em;color:#e1bd80}
+.race-announcement strong{display:block;font:italic 900 clamp(38px,8vw,112px)/1.12 Race,Arial,sans-serif;letter-spacing:.015em}
+.race-announcement.animate{animation:raceEnter 6s both}
+@keyframes raceEnter{
+ 0%{opacity:0;clip-path:inset(0 50%);transform:translateY(-50%) scale(1.08)}
+ 5%{opacity:1;clip-path:inset(0 0);transform:translateY(-50%) scale(1)}
+ 90%{opacity:1;clip-path:inset(0 0)}
+ 100%{opacity:0;clip-path:inset(0 48%);transform:translateY(-50%)}
+}
+.race-briefing{position:fixed;z-index:45;left:50%;top:50%;transform:translate(-50%,-50%);width:min(390px,90vw);padding:23px;background:linear-gradient(145deg,#24344cf5,#101827f5);border-top:4px solid #e1bd80;box-shadow:0 12px 50px #0009;color:#f5f2eb}
+.race-briefing small{color:#e1bd80;letter-spacing:.18em;font-weight:700}
+.race-briefing h2{font:italic 800 30px Race,Arial,sans-serif;margin-top:8px}
+.race-briefing p{color:#c2cde0}
+.race-briefing div{display:flex;gap:8px;margin-top:18px}
+.race-briefing button{padding:10px 15px;background:#ffffff16;border:1px solid #ffffff30}
+.race-briefing [data-enter]{background:#e1bd80;color:#18202c;font-weight:700}
+@media(prefers-reduced-motion:reduce){.race-announcement.animate{animation:none}}
+
+/* Give the route map most of the pause screen. */
+#menu{padding:1.5dvh 1.2vw;grid-template-columns:minmax(0,1fr)}
+#menu .race-menu{width:min(1600px,100%);max-height:97dvh;overflow:auto}
+#menu .race-menu-body{grid-template-columns:minmax(0,3fr) minmax(235px,1fr)}
+#menu .race-map{padding:clamp(12px,1.7vw,26px)}
+#menu .race-map #atlas{width:min(100%,121.8dvh);max-width:100%;height:auto;max-height:none;margin:8px auto}
+#menu .race-sidebar{padding:clamp(14px,2vw,30px)}
+@media(max-width:700px){
+ #menu .race-menu{width:100%;max-height:none}
+ #menu .race-menu-body{grid-template-columns:1fr}
+ #menu .race-map #atlas{width:100%;max-height:none}
+}
+#retryGame{display:block;margin-top:16px;padding:10px 16px;background:#e1bd80;color:#171c26;font-weight:700;border-radius:4px}
+
+/* Pause dashboard */
+#menu{background:#071317c9;backdrop-filter:blur(12px);padding:2dvh 2vw}
+#menu .race-menu{width:min(1500px,100%);border:1px solid #86b9b14d;border-radius:22px;background:#101e23;box-shadow:0 24px 90px #0009}
+#menu .race-menu:before{height:3px;background:linear-gradient(90deg,#8be1c7,#e9c790 48%,#263d46 85%)}
+#menu .race-menu-header,#menu .race-menu-footer{background:#15252a;border-color:#80afa32b;padding:14px clamp(18px,2.5vw,36px)}
+#menu .session-status{color:#a4d8c8;letter-spacing:.12em}
+#menu .session-status i{border-radius:50%;transform:none;background:#83d9b8}
+#menu .race-menu-body{grid-template-columns:minmax(245px, .85fr) minmax(0,3fr);gap:0;background:#101e23}
+#menu .race-map{order:2;border:0;border-left:1px solid #80afa32b;background:radial-gradient(ellipse at 52% 35%,#263e45,#14262c 80%);padding:clamp(16px,2vw,30px)}
+#menu .race-sidebar{order:1;background:linear-gradient(155deg,#1d343a,#122228 70%);padding:clamp(18px,2.4vw,34px)}
+#menu .race-sidebar>small,#menu .map-heading small,#menu .race-label{color:#9ad9c6;letter-spacing:.13em}
+#menu .race-menu h2{font-family:Race,Arial,sans-serif;font-style:normal;color:#f3f2e9}
+#menu .race-divider{background:#8bd7c0;transform:none;width:36px;height:2px}
+#menu .race-sidebar #spots{grid-template-columns:1fr;gap:8px}
+#menu .race-sidebar button{border:1px solid #83b6ab38;border-radius:10px;background:#ffffff09;color:#e3eee9;padding:12px 13px;font-weight:550}
+#menu .race-sidebar button:after{display:none}
+#menu .race-sidebar button:hover{background:#8bd7c021;border-color:#8bd7c080}
+#menu .race-options{gap:8px}
+#menu .map-badge{border-color:#8bd7c050;color:#a3decc;border-radius:20px}
+#menu .race-map #atlas{border:1px solid #83b6ab26;border-radius:14px;background:#0b1a2040}
+#menu .race-menu-footer #resume{clip-path:none;border-radius:10px;background:#a0dfc8;color:#10251e}
+@media(max-width:800px){
+ #menu .race-menu-body{grid-template-columns:1fr}
+ #menu .race-map{order:0;border-left:0;border-bottom:1px solid #80afa32b}
+ #menu .race-sidebar #spots{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #menu .race-menu{max-height:96dvh;overflow:auto}
+}
+
+#welcome{position:fixed;inset:0;z-index:32;display:grid;place-items:center;padding:clamp(12px,3vw,42px);overflow:auto;background:radial-gradient(ellipse at 75% 15%,#23433e,#09171d 75%);color:#f3f2e9}
+.welcome-shell{width:min(1000px,100%);position:relative;border:1px solid #85b6a54d;border-radius:22px;overflow:hidden;background:#12242a;box-shadow:0 24px 80px #0008}
+.welcome-head{display:flex;justify-content:space-between;align-items:center;padding:18px clamp(18px,3vw,32px);background:#182d32}
+.welcome-head>span,.banner-title small{font:650 10px Segoe UI,Arial,sans-serif;letter-spacing:.18em;color:#a5d7c5}
+.welcome-banner{position:relative;height:clamp(170px,29vw,300px);overflow:hidden}
+.welcome-banner svg{width:100%;height:100%;display:block}
+.banner-title{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:clamp(20px,4vw,48px);background:linear-gradient(90deg,#10232be0,transparent 72%)}
+.banner-title strong{font:italic 900 clamp(42px,8vw,96px)/1 Race,Arial,sans-serif;letter-spacing:.015em;color:#fff5df}
+.banner-title span{font:600 clamp(16px,2vw,24px) Segoe UI,Arial,sans-serif;color:#a5d7c5}
+.welcome-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:clamp(14px,2.5vw,28px)}
+.welcome-nav button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:5px;padding:16px;border:1px solid #8bc3b638;border-radius:12px;background:#ffffff08;color:#eef5ef}
+.welcome-nav button strong{font:700 19px Race,Arial,sans-serif}.welcome-nav button span{font:500 12px Segoe UI,Arial,sans-serif;opacity:.76}
+.welcome-nav #startGame{background:#a0dfc8;color:#10251e;border-color:transparent}
+.welcome-nav button:hover:not(:disabled){filter:brightness(1.12)}.welcome-nav button:disabled{opacity:.5;cursor:default}
+#welcomeGuide{position:absolute;inset:0;background:#14272cf7;padding:clamp(20px,5vw,55px);display:flex;flex-direction:column;justify-content:center;gap:8px}
+#welcomeGuide h2,#welcomeGuide p{margin:0}#guideClose{align-self:flex-start;margin-top:10px;padding:10px 18px;background:#a0dfc8;color:#10251e;border-radius:8px}
+@media(max-width:650px){.welcome-nav{grid-template-columns:repeat(2,minmax(0,1fr))}.welcome-head>span{display:none}.welcome-nav button{padding:12px}}
+
+/* Full-screen cinematic drive selection */
+#welcome{display:block;padding:0;overflow:hidden;background:#132432}
+#welcomeWorld,.welcome-shade{position:absolute;inset:0;width:100%;height:100%;display:block}
+.welcome-shade{pointer-events:none;background:linear-gradient(90deg,#07131ded 0%,#091823d9 19%,#0b192789 32%,transparent 57%),linear-gradient(0deg,#07121bb8,transparent 28%)}
+#welcome .welcome-shell{position:absolute;inset:0;width:100%;border:0;border-radius:0;background:none;box-shadow:none;overflow:hidden;pointer-events:none}
+#welcome .welcome-head{position:absolute;top:0;left:0;right:0;background:linear-gradient(#081722aa,transparent);padding:clamp(18px,3vw,42px);pointer-events:auto}
+#welcome .welcome-head .location b{font:italic 900 clamp(22px,2.4vw,36px) Race,Arial,sans-serif;letter-spacing:.04em}
+[data-fullscreen]{font-size:23px;line-height:1;min-width:40px;min-height:38px;color:#f6f4e9;background:#122b35a8;border:1px solid #a3d5d144;border-radius:10px}
+#welcome .welcome-banner{display:none}
+.welcome-intro{position:absolute;left:clamp(24px,5vw,80px);top:23%;max-width:36%;animation:welcomeIn .65s both}
+.welcome-intro small{font:700 11px Segoe UI,Arial,sans-serif;letter-spacing:.22em;color:#e5bc80}
+.welcome-intro h1{font:italic 900 clamp(48px,7.5vw,120px)/.96 Race,Arial,sans-serif;letter-spacing:-.025em;text-transform:uppercase;margin:12px 0;color:#fff4df;text-shadow:0 4px 24px #0006}
+.welcome-intro p{font:500 clamp(14px,1.3vw,20px) Segoe UI,Arial,sans-serif;color:#c9d9df;margin:12px 0}
+#welcome .welcome-nav{position:absolute;top:51%;left:clamp(24px,5vw,80px);width:min(310px,32vw);display:flex;flex-direction:column;gap:8px;padding:0;pointer-events:auto;animation:welcomeIn .8s both}
+#welcome .welcome-nav button{position:relative;display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:9px;padding:13px 16px;border-radius:5px;border:1px solid #a9cbd52b;background:#122b38bd;backdrop-filter:blur(10px);color:#edf5f6}
+#welcome .welcome-nav button strong{font:700 clamp(16px,1.5vw,23px) Race,Arial,sans-serif}
+#welcome .welcome-nav button span{font:500 11px Segoe UI,Arial,sans-serif;text-align:right}
+#welcome .welcome-nav #startGame{background:#e8c58d;color:#182028;border:0;box-shadow:0 0 25px #e5a96135}
+#welcome .welcome-nav button:hover:not(:disabled){border-color:#e8c58d;background:#345366}
+#welcome .welcome-nav #startGame:hover{background:#f8dba7}
+#welcomeGuide{inset:auto;left:50%;top:50%;translate:-50% -50%;width:min(440px,90vw);padding:28px;border:1px solid #a4c6d455;border-radius:16px;pointer-events:auto;background:#122631f5;box-shadow:0 20px 80px #000a}
+@keyframes welcomeIn{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:translateX(0)}}
+#backWelcome{padding:10px 16px;border:1px solid #8bd7c050;border-radius:10px;background:#ffffff0b}
+@media(max-width:800px){
+ #welcomeWorld{height:49%}
+ .welcome-shade{background:linear-gradient(0deg,#0b1924 0%,#0b1924 48%,transparent 68%),linear-gradient(180deg,#08172288,transparent 23%)}
+ .welcome-intro{top:45%;left:5%;max-width:90%}
+ .welcome-intro h1{font-size:clamp(34px,8vw,62px);margin:4px 0}
+ .welcome-intro p{margin:5px 0;font-size:13px}
+ #welcome .welcome-nav{top:64%;left:5%;width:90%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ #welcome .welcome-nav button{padding:9px;flex-direction:column;align-items:flex-start;gap:2px}
+ #welcome .welcome-nav button span{font-size:10px;text-align:left}
+}
+@media(max-height:540px) and (min-width:801px){.welcome-intro{top:19%}.welcome-intro h1{font-size:50px}.welcome-intro p{display:none}#welcome .welcome-nav{top:47%;gap:4px}#welcome .welcome-nav button{padding:7px 12px}}
+@media(prefers-reduced-motion:reduce){.welcome-intro,#welcome .welcome-nav{animation:none}}
